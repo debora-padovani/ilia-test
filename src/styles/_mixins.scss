@@ -1,0 +1,51 @@
+@use 'variables' as *;
+
+@mixin main-container {
+  min-height: calc(100vh - 10rem - 5rem);
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 $spacing-md;
+  margin: 0 auto;
+  box-sizing: border-box;
+  
+  @media screen and (min-width: $breakpoint-tablet) {
+    padding: 0 $spacing-xl;
+  }
+}
+
+@mixin tablet {
+  @media screen and (min-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media screen and (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+@mixin button-base {
+  padding: 0.4rem 0.6rem;
+  border-radius: $radius-sm;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all $transition-fast;
+  white-space: nowrap;
+  
+  @include tablet {
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+  }
+  
+  &:disabled {
+    cursor: not-allowed;
+    opacity: $opacity-disabled;
+  }
+}
+
+@mixin center-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

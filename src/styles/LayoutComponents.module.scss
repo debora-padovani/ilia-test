@@ -1,0 +1,40 @@
+.body {
+  background-image: url("/background.jpg");
+  background-color: $neutral-600;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: multiply;
+  background-attachment: fixed;
+
+  width: 100%;
+}
+
+.pageHeader {
+  background-color: $neutral-700;
+  padding: 1rem 3rem;
+  width: 100%;
+  a {
+    font-family: $font-orbitron;
+    color: $blue-500;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+    
+
+    @media screen and (min-width: 1024px) {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.footer {
+  background-color: $neutral-700;
+  opacity: 0.75;
+  padding: 1rem 3rem;
+  width: 100%;
+
+  p {
+    color: $blue-500;
+    font-size: .75rem;
+  }
+}

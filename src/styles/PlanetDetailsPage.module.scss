@@ -1,0 +1,200 @@
+.container {
+  @include main-container;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @include tablet {
+    padding: 2rem;
+  }
+}
+
+.backButton {
+  @include button-base;
+
+  color: $blue-200;
+  border: 1px solid $blue-200;
+  text-decoration: none;
+  display: block;
+  width: fit-content;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background: $neutral-700;
+  opacity: 0.75;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.content {
+  padding: 2rem;
+}
+
+.title {
+  font-size: 2rem;
+  font-family: $font-orbitron;
+  font-weight: bold;
+  color: $blue-200;
+  margin-bottom: 2rem;
+  text-align: center;
+
+  @include tablet {
+    font-size: 2.5rem;
+  }
+}
+
+.detail {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid $neutral-600;
+  border-radius: 5px;
+  justify-content: space-between;
+
+  @include desktop {
+      justify-content: flex-start;
+    }
+
+  &:last-child {
+    border: none;
+    margin-bottom: 0;
+  }
+
+  h3 {
+    color: $blue-200;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    @include tablet {
+      font-size: 1.125rem;
+    }
+  }
+
+  p {
+    color: $neutral-100;
+    font-size: .85rem;
+
+    @include tablet {
+      font-size: 1.125rem;
+    }
+  }
+}
+
+.residentsSection {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid $neutral-600;
+
+  h2 {
+    color: $blue-200;
+    font-size: 2rem;
+    font-family: $font-orbitron;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+}
+
+.residentsList {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.residentCard {
+
+  &:not(:last-child) {
+    margin-bottom: $spacing-lg;
+    padding-bottom: $spacing-lg;
+    border-bottom: 1px solid $neutral-600;
+    
+    @include tablet {
+      margin-bottom: 0;
+      border: none;
+    }
+  }
+  @include tablet {
+    background: $neutral-600;
+    border-radius: $radius-sm;
+    padding: 1.5rem;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.025);
+    }
+  }
+
+
+  h3 {
+    color: $blue-300;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid $neutral-700;
+    padding-bottom: 0.5rem;
+  }
+}
+
+.residentDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  p {
+    color: $neutral-100;
+    font-size: 1rem;
+    line-height: 1.5;
+
+    strong {
+      color: $blue-200;
+      font-weight: 600;
+    }
+  }
+}
+
+.residentSubsection {
+  @include desktop {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid $neutral-700;
+  }
+
+  strong {
+    color: $blue-200;
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+
+    li {
+      color: $neutral-100;
+      font-size: 0.95rem;
+      padding: 0.35rem 0;
+      padding-left: 1rem;
+      position: relative;
+
+      &:before {
+        content: "•";
+        color: $blue-200;
+        font-weight: bold;
+        position: absolute;
+        left: 0;
+      }
+    }
+  }
+}

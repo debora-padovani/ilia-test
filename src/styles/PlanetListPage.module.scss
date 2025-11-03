@@ -1,0 +1,245 @@
+.container {
+  @include main-container;
+  overflow-x: hidden;
+}
+
+.planetListGrid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: $spacing-sm;
+  width: 100%;
+
+  @include tablet {
+    gap: $spacing-md;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktop {
+    gap: $spacing-lg;
+  }
+}
+
+.loading {
+  @include center-content;
+  color: $blue-200;
+  font-size: 1.2rem;
+  margin: $spacing-2xl 0;
+  padding: $spacing-lg;
+}
+
+.error {
+  @include center-content;
+  color: $color-error;
+  font-size: 1rem;
+  margin: $spacing-md 0;
+  padding: $spacing-md;
+  background: $color-error-bg;
+  border-radius: $radius-sm;
+  border: 1px solid $color-error-border;
+}
+
+.filter {
+  &__container {
+    width: auto;
+    max-width: 90%;
+    margin-bottom: $spacing-lg;
+    margin-top: $spacing-lg;
+    position: relative;
+
+    @include tablet {
+      max-width: 500px;
+    }
+  }
+
+  &__input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid $neutral-600;
+    border-radius: $radius-sm;
+    background-color: $neutral-700;
+    opacity: $opacity-card;
+    font-size: 1rem;
+    color: $neutral-100;
+    transition: border-color $transition-fast ease;
+    outline: none;
+
+    &:focus {
+      border-color: rgba($blue-200, 0.1);
+    }
+
+    &::placeholder {
+      color: $neutral-200;
+    }
+  }
+
+  &__info {
+    color: $blue-200;
+    font-size: 0.75rem;
+    margin: $spacing-md 0;
+    padding: 0.75rem;
+    font-weight: 500;
+  }
+}
+
+.noResults {
+  @include center-content;
+  color: $neutral-200;
+  font-size: 1.1rem;
+  margin-top: $spacing-lg;
+  padding: $spacing-lg;
+  background: $neutral-700;
+  opacity: $opacity-card;
+  border-radius: $radius-sm;
+}
+
+.planetCard {
+  background: $neutral-700;
+  opacity: $opacity-card;
+  border-radius: $radius-sm;
+  transition: transform $transition-fast;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 1.25rem;
+  color: $neutral-100;
+  box-shadow: 1px 1px 9px rgba(0, 0, 0, 0.3);
+  padding: $spacing-md $spacing-lg;
+
+  &:hover {
+    transform: scale(1.025);
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: $blue-300;
+    margin-bottom: $spacing-md;
+    border-bottom: 1px solid;
+  }
+
+  &__content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: $spacing-sm $spacing-md;
+    flex: 1;
+  }
+
+  &__detail {
+    font-weight: 200;
+    line-height: 1.5rem;
+    flex: 1 1 100%;
+    margin-bottom: 0.75rem;
+    min-width: 200px;
+
+    @include tablet {
+      margin-bottom: 0;
+      flex: 1 1 45%;
+    }
+  }
+
+  &__detailLabel {
+    font-weight: 600;
+  }
+
+  &__list {
+    font-weight: 200;
+  }
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  margin-top: $spacing-lg;
+  padding: $spacing-md 0;
+
+  @include tablet {
+    gap: $spacing-md;
+    margin-top: $spacing-2xl;
+    padding: $spacing-lg 0;
+  }
+
+  &__button {
+    @include button-base;
+    padding: 0.4rem 0.6rem;
+    background: transparent;
+    color: $blue-300;
+    border: 2px solid $blue-300;
+    border-radius: $radius-sm;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+
+    @include tablet {
+      padding: 0.5rem 0.75rem;
+      font-size: 1rem;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: $blue-500;
+      color: $blue-500;
+      background: rgba($blue-500, 0.1);
+      transform: translateY(-2px);
+    }
+
+    &:disabled {
+      background: transparent;
+      border-color: $neutral-600;
+      color: $neutral-600;
+      cursor: not-allowed;
+      opacity: $opacity-disabled;
+    }
+  }
+
+  &__numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    justify-content: center;
+
+    @include tablet {
+      gap: $spacing-sm;
+    }
+  }
+
+  &__number {
+    @include button-base;
+    padding: 0.4rem 0.6rem;
+    background: transparent;
+    color: $neutral-100;
+    border: 2px solid $neutral-600;
+    border-radius: $radius-sm;
+    font-size: 0.875rem;
+    font-weight: 500;
+    min-width: 2rem;
+
+    @include tablet {
+      padding: 0.5rem 0.75rem;
+      font-size: 1rem;
+      min-width: 2.5rem;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: $blue-200;
+      color: $blue-200;
+      background: rgba($blue-200, 0.1);
+    }
+
+    &--active {
+      color: $blue-200;
+      border-color: $blue-200;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+}
